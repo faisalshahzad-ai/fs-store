@@ -54,6 +54,13 @@ section:nth-of-type(5){background:#123524;color:#fff;border-radius:24px}
 @keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .card{animation:fadeUp .5s ease both}
+
+.hero{min-height:620px}
+.slideItems{gap:0;max-width:1200px;margin:0 auto}
+.slideItems img{width:300px;height:360px;margin:0 -45px;border:6px solid rgba(255,255,255,.15)}
+.slideItems img:nth-child(odd){transform:translateY(26px) rotate(-2deg)}
+.slideItems img:nth-child(even){transform:rotate(2deg)}
+.slideItems img:hover{transform:translateY(-16px) scale(1.06);z-index:5;position:relative}
 </style></head><body>
 <div class="top">Worldwide shopping in <b>USD</b> • New deals every day • FS Store by Nexa Commerce</div>
 <header><img src="logo.png"><div><div class="logo">FS STORE</div><small>NEXA COMMERCE</small></div>
