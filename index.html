@@ -35,6 +35,25 @@ footer{padding:64px 5%;background:linear-gradient(180deg,#1d0d06,#0d0503)}
 .buy{width:100%;background:#14100d;color:#fff;border:0;border-radius:10px;padding:12px;margin-top:8px;cursor:pointer}
 #cartBox{position:fixed;right:18px;bottom:18px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0004;padding:18px;z-index:20;width:320px;display:none}
 .heart{position:absolute;top:8px;right:10px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;z-index:2}
+
+.hero{min-height:520px}
+.slideItems img{width:230px;height:280px;object-fit:cover;border-radius:18px;margin:0 -18px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s}
+.slideItems img:hover{transform:translateY(-14px) scale(1.05)}
+.slideItems{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.card{transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(0,0,0,.18)}
+button,.tile{transition:transform .25s,filter .25s}
+button:hover,.tile:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.add{background:#14100d!important;color:#fff!important}
+.buy{background:#f85606!important;color:#fff!important}
+#cats{background:#fff}
+section:nth-of-type(3){background:#4a1020;color:#fff;border-radius:24px}
+section:nth-of-type(4){background:#3b2416;color:#fff;border-radius:24px}
+section:nth-of-type(5){background:#123524;color:#fff;border-radius:24px}
+#cartBox{animation:pop .35s ease;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card{animation:fadeUp .5s ease both}
 </style></head><body>
 <div class="top">Worldwide shopping in <b>USD</b> • New deals every day • FS Store by Nexa Commerce</div>
 <header><img src="logo.png"><div><div class="logo">FS STORE</div><small>NEXA COMMERCE</small></div>
