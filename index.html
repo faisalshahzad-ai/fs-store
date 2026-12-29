@@ -130,7 +130,7 @@ setInterval(()=>{let d=new Date();let e=new Date(d);e.setHours(23,59,59);let s=M
 
 let cart=[];
 function qty(b,d){let sp=b.parentElement.querySelector('span');sp.textContent=Math.max(1,+sp.textContent+d)}
-function getQty(b){return +b.parentElement.querySelector('.qty span').textContent}
+function getQty(b){let e=b.parentElement.querySelector('.qty span');return e?+e.textContent:1}
 function addCart(b,name,price){let q=getQty(b);cart.push({name,price,q});showCart('Added to Cart')}
 function buyNow(b,name,price){let q=getQty(b);cart=[{name,price,q}];showCart('Buy Now — Checkout')}
 function showCart(t){let total=cart.reduce((a,x)=>a+x.price*x.q,0);
