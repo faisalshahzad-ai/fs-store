@@ -96,6 +96,7 @@ input,select{border-radius:12px!important;padding:12px!important}
 .hero{justify-content:flex-start!important;padding-top:18px!important;min-height:560px!important}
 .slideItems img{width:210px!important;height:260px!important}
 .slideItems{animation:move 16s linear infinite!important}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style></head><body>
 <div class="top">Worldwide shopping in <b>USD</b> • New deals every day • FS Store by Nexa Commerce</div>
 <header><img src="logo.png"><div><div class="logo">FS STORE</div><small>NEXA COMMERCE</small></div>
@@ -119,11 +120,11 @@ flash.innerHTML=P.slice(0,8).map(card).join('');best.innerHTML=P.slice(8,16).map
 function render(){let q=document.getElementById('q').value.toLowerCase();prodTitle.textContent=C=='All'?'All Products':C;g.innerHTML=P.filter(p=>(C=='All'||p.cat==C)&&p.name.toLowerCase().includes(q)).map(card).join('')}
 function show(c){C=c;render();document.getElementById("prodTitle").scrollIntoView()}
 const slideCats=cats.slice(1);let si=0;
-function slide(){let c=slideCats[si%slideCats.length];let items=P.filter(p=>p.cat==c).slice(0,6);
+function slide(){let c=slideCats[si%slideCats.length];let items=P.filter(p=>p.cat==c).slice(0,12);
 slideTitle.innerHTML='<small>FS Store Collection</small>'+c;
 slideItems.innerHTML=items.map(p=>`<img src="${p.img}" title="${p.name}">`).join('');
 dots.innerHTML=slideCats.map((_,i)=>`<span class="${i==si%slideCats.length?'on':''}"></span>`).join('');si++}
-slide();setInterval(slide,3500);
+slide();setInterval(slide,20000);
 q.oninput=render;render();
 setInterval(()=>{let d=new Date();let e=new Date(d);e.setHours(23,59,59);let s=Math.floor((e-d)/1000);count.textContent=Math.floor(s/3600)+' HOURS : '+Math.floor(s%3600/60)+' MINUTES : '+s%60+' SECONDS'},1000);
 
