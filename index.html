@@ -39,7 +39,7 @@ footer{padding:64px 5%;background:linear-gradient(180deg,#1d0d06,#0d0503)}
 <nav id="nav"></nav>
 <div class="hero" id="hero"><div class="slideTitle" id="slideTitle"></div><div class="trust"><span>Cash on Delivery</span><span>100% Secure Payments</span><span>5000+ Customer Reviews</span></div><div class="slideItems" id="slideItems"></div><div class="floor"></div><div class="dots" id="dots"></div></div><section id="cats"><h2>Shop by Category</h2><div class="sub">Every store category, one click away.</div><div class="tiles" id="tiles"></div></section>
 <section><div class="flash"><h2>Flash Deals</h2><div class="count" id="count"></div><div class="grid" id="flash"></div></div></section>
-<section><h2 id="title">All Products</h2><div class="sub">Top picks, priced in USD.</div><div class="grid" id="g"></div></section>
+<section><h2 id="prodTitle">All Products</h2><div class="sub">Top picks, priced in USD.</div><div class="grid" id="g"></div></section>
 <section><h2>Best Sellers</h2><div class="grid" id="best"></div></section>
 <section><div class="promo"><div><h3>FS STORE</h3><p>New Categories Added Every Week</p></div><div><h3>Deals Under $20</h3><p>Everyday savings</p></div><div><h3>Trending Now</h3><p>On FS Store</p></div></div></section>
 <section><h2>Why Shop With FS Store?</h2><div class="why"><div><b>Worldwide Shipping</b><p>Delivered to your door.</p></div><div><b>Secure Payment</b><p>Safe checkout in USD.</p></div><div><b>Easy Returns Support</b><p>Help when you need it.</p></div><div><b>Customer Support</b><p>Friendly support.</p></div></div></section>
@@ -52,8 +52,8 @@ mini.innerHTML=P.slice(0,8).map(p=>`<div><img src="${p.img}">${p.name.slice(0,28
 tiles.innerHTML=cats.slice(1).map(c=>{let p=P.find(x=>x.cat==c);return `<div class="tile" onclick="show('${c}')"><img src="${p.img}">${c}</div>`}).join('');
 function card(p){let off=Math.round((1-p.price/p.was)*100);return `<div class="card"><span class="badge">-${off}%</span><img loading="lazy" src="${p.img}"><div class="in"><div class="cat">${p.cat}</div><div class="name">${p.name}</div><div class="stars">★★★★★</div><span class="price">$${p.price.toFixed(2)}</span> <span class="was">$${p.was.toFixed(2)}</span><button class="add">Add to Cart</button></div></div>`}
 flash.innerHTML=P.slice(0,8).map(card).join('');best.innerHTML=P.slice(8,16).map(card).join('');
-function render(){let q=document.getElementById('q').value.toLowerCase();title.textContent=C=='All'?'All Products':C;g.innerHTML=P.filter(p=>(C=='All'||p.cat==C)&&p.name.toLowerCase().includes(q)).map(card).join('')}
-function show(c){C=c;render();document.getElementById('title').scrollIntoView()}
+function render(){let q=document.getElementById('q').value.toLowerCase();prodTitle.textContent=C=='All'?'All Products':C;g.innerHTML=P.filter(p=>(C=='All'||p.cat==C)&&p.name.toLowerCase().includes(q)).map(card).join('')}
+function show(c){C=c;render();document.getElementById("prodTitle").scrollIntoView()}
 const slideCats=cats.slice(1);let si=0;
 function slide(){let c=slideCats[si%slideCats.length];let items=P.filter(p=>p.cat==c).slice(0,6);
 slideTitle.innerHTML='<small>FS Store Collection</small>'+c;
