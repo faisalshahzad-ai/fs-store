@@ -34,11 +34,12 @@ footer{padding:64px 5%;background:linear-gradient(180deg,#1d0d06,#0d0503)}
 .qty{display:flex;align-items:center;gap:12px;margin-top:9px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer}
 .buy{width:100%;background:#14100d;color:#fff;border:0;border-radius:10px;padding:12px;margin-top:8px;cursor:pointer}
 #cartBox{position:fixed;right:18px;bottom:18px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0004;padding:18px;z-index:20;width:320px;display:none}
+.heart{position:absolute;top:8px;right:10px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;z-index:2}
 </style></head><body>
 <div class="top">Worldwide shopping in <b>USD</b> • New deals every day • FS Store by Nexa Commerce</div>
 <header><img src="logo.png"><div><div class="logo">FS STORE</div><small>NEXA COMMERCE</small></div>
 <div class="search"><input id="q" placeholder="Search products, categories and deals..."><button>Search</button></div>
-<button class="hbtn">Sign In / Create Account</button><button class="hbtn">Wishlist (0)</button><button class="hbtn" id="cartBtn" onclick="showCart('Your Cart')">Cart (0)</button></header>
+<button class="hbtn" onclick="signBox()">Sign In / Create Account</button><button class="hbtn" id="wishBtn" onclick="showWish()">Wishlist (0)</button><button class="hbtn" id="cartBtn" onclick="showCart('Your Cart')">Cart (0)</button></header>
 <nav id="nav"></nav>
 <div class="hero" id="hero"><div class="slideTitle" id="slideTitle"></div><div class="trust"><span>Cash on Delivery</span><span>100% Secure Payments</span><span>5000+ Customer Reviews</span></div><div class="slideItems" id="slideItems"></div><div class="floor"></div><div class="dots" id="dots"></div></div><section id="cats"><h2>Shop by Category</h2><div class="sub">Every store category, one click away.</div><div class="tiles" id="tiles"></div></section>
 <section><div class="flash"><h2>Flash Deals</h2><div class="count" id="count"></div><div class="grid" id="flash"></div></div></section>
@@ -52,7 +53,7 @@ footer{padding:64px 5%;background:linear-gradient(180deg,#1d0d06,#0d0503)}
 const cats=['All',...new Set(P.map(p=>p.cat))];
 nav.innerHTML='<button class="catbtn">☰ Categories</button>'+cats.map(c=>`<button onclick="show('${c}')">${c}</button>`).join('')+'<button>Flash Deals</button><button>Best Sellers</button>';
 tiles.innerHTML=cats.slice(1).map(c=>{let p=P.find(x=>x.cat==c);return `<div class="tile" onclick="show('${c}')"><img src="${p.img}">${c}</div>`}).join('');
-function card(p){let off=Math.round((1-p.price/p.was)*100);return `<div class="card"><span class="badge">-${off}%</span><img loading="lazy" src="${p.img}"><div class="in"><div class="cat">${p.cat}</div><div class="name">${p.name}</div><div class="stars">★★★★★</div><span class="price">$${p.price.toFixed(2)}</span> <span class="was">$${p.was.toFixed(2)}</span><div class="qty"><button onclick="qty(this,-1)">−</button><span>1</span><button onclick="qty(this,1)">+</button></div><button class="add" onclick="addCart(this,'${p.name.replace(/'/g,'')}',${p.price})">Add to Cart</button><button class="buy" onclick="buyNow(this,'${p.name.replace(/'/g,'')}',${p.price})">Buy Now</button></div></div>`}
+function card(p){let off=Math.round((1-p.price/p.was)*100);return `<div class="card"><button class="heart" onclick="addWish(this,'${p.name.replace(/'/g,'')}')">♡</button><span class="badge">-${off}%</span><img loading="lazy" src="${p.img}"><div class="in"><div class="cat">${p.cat}</div><div class="name">${p.name}</div><div class="stars">★★★★★</div><span class="price">$${p.price.toFixed(2)}</span> <span class="was">$${p.was.toFixed(2)}</span><div class="qty"><button onclick="qty(this,-1)">−</button><span>1</span><button onclick="qty(this,1)">+</button></div><button class="add" onclick="addCart(this,'${p.name.replace(/'/g,'')}',${p.price})">Add to Cart</button><button class="buy" onclick="buyNow(this,'${p.name.replace(/'/g,'')}',${p.price})">Buy Now</button></div></div>`}
 flash.innerHTML=P.slice(0,8).map(card).join('');best.innerHTML=P.slice(8,16).map(card).join('');
 function render(){let q=document.getElementById('q').value.toLowerCase();prodTitle.textContent=C=='All'?'All Products':C;g.innerHTML=P.filter(p=>(C=='All'||p.cat==C)&&p.name.toLowerCase().includes(q)).map(card).join('')}
 function show(c){C=c;render();document.getElementById("prodTitle").scrollIntoView()}
@@ -72,4 +73,9 @@ function addCart(b,name,price){let q=getQty(b);cart.push({name,price,q});showCar
 function buyNow(b,name,price){let q=getQty(b);cart=[{name,price,q}];showCart('Buy Now — Checkout')}
 function showCart(t){let total=cart.reduce((a,x)=>a+x.price*x.q,0);
 cartBox.style.display='block';cartBtn.textContent='Cart ('+cart.reduce((a,x)=>a+x.q,0)+')';cartBox.innerHTML='<b>'+t+'</b>'+cart.map(x=>'<p>'+x.name+' × '+x.q+' — $'+(x.price*x.q).toFixed(2)+'</p>').join('')+'<p><b>Total: $'+total.toFixed(2)+'</b></p><button class="add" onclick="alert(\'Checkout in USD through a secure payment gateway. Payment setup is the next launch step.\')">Checkout</button><button class="buy" onclick="cartBox.style.display=\'none\'">Close</button>'}
+
+let wish=[];
+function addWish(b,name){if(!wish.includes(name))wish.push(name);wishBtn.textContent='Wishlist ('+wish.length+')';b.textContent='♥'}
+function showWish(){cartBox.style.display='block';cartBox.innerHTML='<b>Wishlist</b>'+(wish.length?wish.map(x=>'<p>'+x+'</p>').join(''):'<p>No items yet. Tap ♡ on any product.</p>')+'<button class="buy" onclick="cartBox.style.display=\'none\'">Close</button>'}
+function signBox(){cartBox.style.display='block';cartBox.innerHTML='<b>Sign In / Create Account</b><p><input id="em" placeholder="Email" style="width:100%;padding:11px;border-radius:9px;border:1px solid #ddd"></p><p><input id="pw" type="password" placeholder="Password" style="width:100%;padding:11px;border-radius:9px;border:1px solid #ddd"></p><button class="add" onclick="alert(\'Welcome to FS Store!\');cartBox.style.display=\'none\'">Sign In</button><button class="buy" onclick="alert(\'Account created. Welcome to FS Store!\');cartBox.style.display=\'none\'">Create Account</button><button class="buy" onclick="cartBox.style.display=\'none\'">Close</button>'}
 </script><div id="cartBox"></div></body></html>
