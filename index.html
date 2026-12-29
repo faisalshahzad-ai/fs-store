@@ -83,5 +83,5 @@ function placeOrder(){let n=cname.value,a=caddr.value,ci=ccity.value,co=ccountry
 if(!n||!a||!ci||!co||!ph){alert('Please fill name, address, city, country and phone.');return}
 let total=cart.reduce((x,y)=>x+y.price*y.q,0);
 let msg='FS Store Order%0A'+cart.map(x=>x.name+' x '+x.q+' - $'+(x.price*x.q).toFixed(2)).join('%0A')+'%0ATotal: $'+total.toFixed(2)+'%0AName: '+encodeURIComponent(n)+'%0AAddress: '+encodeURIComponent(a)+', '+encodeURIComponent(ci)+', '+encodeURIComponent(co)+'%0APhone: '+encodeURIComponent(ph)+'%0AEmail: '+encodeURIComponent(em);
-window.open('https://wa.me/923709641609?text='+msg,'_blank')}
+cartBox.innerHTML='<b>Order Received!</b><p>Please send payment to:</p><p>Account Title: Faisal Shahzad Naeem<br>Bank: UBL, Mandi Yazman Branch<br>IBAN: PK95UNIL0109000337838051<br>Amount: $'+total.toFixed(2)+'</p><p>After payment, please send the payment screenshot on WhatsApp. Your order will be confirmed after payment.</p><button class="add" onclick="window.open(\'https://wa.me/923709641609?text='+msg+'\',\'_blank\')">Send Order on WhatsApp</button><button class="buy" onclick="cartBox.style.display=\'none\'">Close</button>'}
 </script><div id="cartBox"></div></body></html>
