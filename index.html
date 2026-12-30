@@ -81,7 +81,7 @@ section{padding:34px 22px;margin:26px auto;max-width:1500px}
 input,select{border-radius:12px!important;padding:12px!important}
 
 #cartBox{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;overflow:auto;border-radius:0;padding:90px 6% 40px!important;background:#fffaf6!important}
-#cartBox:before{content:"⬅  Back";position:absolute;top:22px;left:26px;font-size:24px;font-weight:900;color:#f85606;cursor:pointer}
+#cartBox:before{content:"";position:absolute;top:22px;left:26px;font-size:24px;font-weight:900;color:#f85606;cursor:pointer}
 .card img{transition:transform .4s}.card:hover img{transform:scale(1.08)}
 
 .slideItems{animation:move 18s linear infinite;flex-wrap:nowrap!important;width:max-content}
@@ -147,7 +147,7 @@ function placeOrder(){if(!cfirst.value||!clast.value||!caddr.value||!ccountry.va
 
 
 
-function detail(i){let p=P[i];cartBox.style.display='block';cartBox.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px"><img src="'+p.img+'" style="width:100%;border-radius:20px"><div><p>Home > '+p.cat+'</p><h2>'+p.name+'</h2><p>★★★★★ 4.8 | 5000+ Reviews</p><h3 style="color:#f85606;font-size:36px">$'+p.price+'</h3><p>Color/Style: Standard</p><p>Ship From: Warehouse<br>Est. Delivery: 5-15 days</p><button class="add" id="dAdd">Add to Cart</button> <button class="buy" id="dBuy">Buy Now</button> <button onclick="cartBox.style.display=\'none\'">Back</button><h3>Product Details</h3><p>Quality checked.</p><h3>Buyer Reviews</h3><p>★★★★★ Great quality.</p></div></div>';document.getElementById('dAdd').onclick=function(){addCart(this,p.name,p.price)};document.getElementById('dBuy').onclick=function(){buyNow(this,p.name,p.price)}}
+function detail(i){let p=P[i];cartBox.style.display='block';cartBox.innerHTML='<button onclick="cartBox.style.display=\'none\';window.scrollTo(0,savedScroll)" style="position:absolute;top:22px;left:26px;font-size:28px;font-weight:900;color:#f85606;background:none;border:none;cursor:pointer">⬅ Back</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:30px"><img src="'+p.img+'" style="width:100%;border-radius:20px"><div><p>Home > '+p.cat+'</p><h2>'+p.name+'</h2><p>★★★★★ 4.8 | 5000+ Reviews</p><h3 style="color:#f85606;font-size:36px">$'+p.price+'</h3><p>Color/Style: Standard</p><p>Ship From: Warehouse<br>Est. Delivery: 5-15 days</p><button class="add" id="dAdd">Add to Cart</button> <button class="buy" id="dBuy">Buy Now</button> <button onclick="cartBox.style.display=\'none\'">Back</button><h3>Product Details</h3><p>Quality checked.</p><h3>Buyer Reviews</h3><p>★★★★★ Great quality.</p></div></div>';document.getElementById('dAdd').onclick=function(){addCart(this,p.name,p.price)};document.getElementById('dBuy').onclick=function(){buyNow(this,p.name,p.price)}}
 function detailName(n){let i=P.findIndex(x=>x.name.replace(/'/g,'')==n);if(i>=0)detail(i)}
 function detailImg(u){let i=P.findIndex(x=>x.img==u);if(i>=0)detail(i)}
 let savedScroll=0;let _detail=detail;detail=function(i){savedScroll=window.scrollY;_detail(i)};document.addEventListener('click',e=>{if(['Back','← Back','Close','Continue Shopping'].includes(e.target.textContent.trim())||e.target.textContent=='Close'||e.target.textContent=='Continue Shopping')setTimeout(()=>window.scrollTo(0,savedScroll),50)});
